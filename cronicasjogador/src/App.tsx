@@ -1,10 +1,7 @@
 import { useState } from 'react';
-import { TelaInicial } from './components/TelaInicial';
-import { Introducao } from './components/Introducao';
-import { PrimeiroDialogo } from './components/PrimeiroDialogo';
-import { CaminhoDaVila } from './components/CaminhoDaVila';
-import { CaminhoSolitario } from './components/CaminhoSolitario';
-import { FinaisRPG } from './components/FinaisRPG';
+import { TelaInicialVN } from './components/TelaInicialVN';
+import { TelaDialogoVN } from './components/TelaDialogoVN';
+import { TelaFinalVN } from './components/TelaFinalVN';
 
 type TelaAtual = 
   | 'inicial' 
@@ -31,69 +28,106 @@ export default function App() {
     switch (telaAtual) {
       case 'inicial':
         return (
-          <TelaInicial 
-            onIniciarAventura={() => handleNavegacao('introducao')} 
+          <TelaInicialVN 
+            onIniciar={() => handleNavegacao('introducao')} 
           />
         );
       
       case 'introducao':
         return (
-          <Introducao 
-            onContinuar={() => handleNavegacao('primeiro-dialogo')} 
+          <TelaDialogoVN 
+            cenario="vila"
+            npcNome="Narrador"
+            npcAvatar="📖"
+            fala="Em uma terra distante, coberta por névoas místicas e segredos antigos, você acorda em uma pequena aldeia nas montanhas. O sol nascente ilumina as casas de pedra enquanto os aldeões começam suas atividades matinais. Você é um viajante sem memórias do passado, carregando apenas uma espada simples e algumas moedas de ouro..."
+            onContinuar={() => handleNavegacao('primeiro-dialogo')}
           />
         );
       
       case 'primeiro-dialogo':
         return (
-          <PrimeiroDialogo 
-            onAjudarVila={() => handleNavegacao('caminho-vila')}
-            onSeguirSozinho={() => handleNavegacao('caminho-solitario')}
+          <TelaDialogoVN 
+            cenario="vila"
+            npcNome="Ancião Sábio"
+            npcAvatar="🧙‍♂️"
+            fala="Jovem viajante, nossa aldeia está em perigo. Criaturas sombrias emergiram da Floresta Proibida e ameaçam nosso lar. Você parece ter o coração de um herói... mas a escolha é sua. Irá nos ajudar ou seguirá seu próprio caminho?"
+            opcoes={[
+              {
+                texto: "🛡️ Ajudar a Vila",
+                acao: () => handleNavegacao('caminho-vila')
+              },
+              {
+                texto: "🥾 Seguir Sozinho", 
+                acao: () => handleNavegacao('caminho-solitario')
+              }
+            ]}
           />
         );
       
       case 'caminho-vila':
         return (
-          <CaminhoDaVila 
-            onIrFloresta={() => handleNavegacao('final-heroico')} 
+          <TelaDialogoVN 
+            cenario="vila"
+            npcNome="Ancião Sábio"
+            npcAvatar="🧙‍♂️"
+            fala="Sua decisão de ajudar a vila encheu nossos corações de esperança! Este amuleto mágico foi forjado pelos primeiros guardiões desta terra. Ele irá protegê-lo das trevas que habitam a floresta. Lembre-se: a verdadeira força vem de um coração puro e determinado."
+            opcoes={[
+              {
+                texto: "🌲 Ir à Floresta Proibida",
+                acao: () => handleNavegacao('final-heroico')
+              }
+            ]}
           />
         );
       
       case 'caminho-solitario':
         return (
-          <CaminhoSolitario 
-            onExplorarMontanhas={() => handleNavegacao('final-tragico')}
-            onExplorarCidade={() => handleNavegacao('final-neutro')}
+          <TelaDialogoVN 
+            cenario="estrada"
+            npcNome="Narrador"
+            npcAvatar="📖"
+            fala="Você decide seguir seu próprio caminho, deixando a aldeia para trás. Após algumas horas de caminhada, você chega a uma encruzilhada. À sua esquerda, um caminho rochoso serpenteia em direção às montanhas cobertas de neve. À sua direita, uma estrada pavimentada leva a uma cidade distante. Qual direção seu coração escolherá?"
+            opcoes={[
+              {
+                texto: "🏔️ Explorar as Montanhas",
+                acao: () => handleNavegacao('final-tragico')
+              },
+              {
+                texto: "🏛️ Explorar a Cidade",
+                acao: () => handleNavegacao('final-neutro')
+              }
+            ]}
           />
         );
       
       case 'final-heroico':
         return (
-          <FinaisRPG 
-            final="heroico" 
-            onReiniciar={handleReiniciar} 
+          <TelaFinalVN 
+            tipo="heroico" 
+            onRecomecar={handleReiniciar} 
           />
         );
       
       case 'final-tragico':
         return (
-          <FinaisRPG 
-            final="tragico" 
-            onReiniciar={handleReiniciar} 
+          <TelaFinalVN 
+            tipo="tragico" 
+            onRecomecar={handleReiniciar} 
           />
         );
       
       case 'final-neutro':
         return (
-          <FinaisRPG 
-            final="neutro" 
-            onReiniciar={handleReiniciar} 
+          <TelaFinalVN 
+            tipo="neutro" 
+            onRecomecar={handleReiniciar} 
           />
         );
       
       default:
         return (
-          <TelaInicial 
-            onIniciarAventura={() => handleNavegacao('introducao')} 
+          <TelaInicialVN 
+            onIniciar={() => handleNavegacao('introducao')} 
           />
         );
     }
